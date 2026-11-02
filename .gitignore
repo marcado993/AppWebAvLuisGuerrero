@@ -1,0 +1,17 @@
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+
+## Build output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+
+## NuGet
+packages/
+
+## Local tooling
+.workbuddy-ai/
