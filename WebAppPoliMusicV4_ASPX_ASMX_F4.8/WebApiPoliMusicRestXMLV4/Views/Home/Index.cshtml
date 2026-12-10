@@ -1,0 +1,21 @@
+<div class="p-4 mt-3 mb-4 bg-light rounded-3">
+    <h1>PoliMusic Luis Guerrero</h1>
+    <p class="lead">Web API con REST + XML para las operaciones CRUD de la tabla TBL_SONG.</p>
+    <p>@Html.ActionLink("Ver documentación de la API »", "Index", "Help", new { area = "HelpPage" }, new { @class = "btn btn-primary" })</p>
+</div>
+<div class="row">
+    <div class="col-md-6">
+        <h2>Endpoints</h2>
+        <ul>
+            <li><code>GET api/song</code> - lista todas las canciones</li>
+            <li><code>GET api/song/{id}</code> - consulta una canción</li>
+            <li><code>POST api/song</code> - crea una canción</li>
+            <li><code>PUT api/song/{id}</code> - actualiza una canción</li>
+            <li><code>DELETE api/song/{id}</code> - elimina una canción</li>
+        </ul>
+    </div>
+    <div class="col-md-6">
+        <h2>Formato</h2>
+        <p>Envíe la cabecera <code>Accept: application/xml</code> (o <code>Content-Type: application/xml</code> en POST/PUT) para trabajar con XML.</p>
+    </div>
+</div>
