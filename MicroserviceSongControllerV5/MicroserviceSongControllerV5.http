@@ -1,0 +1,30 @@
+@host = http://localhost:8082
+
+### READ: todas las canciones
+GET {{host}}/api/songs
+
+### READ: una canción
+GET {{host}}/api/songs/1
+
+### CREATE
+POST {{host}}/api/songs
+Content-Type: application/json
+
+{
+  "name": "Sunny",
+  "path": "../songFiles/bensound-sunny.mp3",
+  "plays": 0
+}
+
+### UPDATE
+PUT {{host}}/api/songs/7
+Content-Type: application/json
+
+{
+  "name": "Sunny (Remix)",
+  "path": "../songFiles/bensound-sunny.mp3",
+  "plays": 10
+}
+
+### DELETE
+DELETE {{host}}/api/songs/7

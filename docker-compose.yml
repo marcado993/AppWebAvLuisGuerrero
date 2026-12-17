@@ -1,0 +1,55 @@
+name: polimusic-v5
+
+services:
+  # SQL Server con la base BDD_PoliMusic_Song
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      # Clave solo para desarrollo local; se puede cambiar con un archivo .env
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:-PoliMusic_Dev1}
+    ports:
+      - "127.0.0.1:1433:1433"
+    volumes:
+      - song-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' -b"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  # Se ejecuta una vez: crea la base, el usuario y los datos, y termina
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:-PoliMusic_Dev1}
+    volumes:
+      - ./database:/database:ro
+    entrypoint: ["/bin/bash", "/database/init.sh"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Microservicio con estilo Minimal API -> http://localhost:8081/swagger
+  song-minimal:
+    build: ./MicroserviceSongV5
+    environment: &api-env
+      ConnectionStrings__SongDb: Server=db;Database=BDD_PoliMusic_Song;User Id=usr_polimusic;Password=Politecnica1;Encrypt=False;
+    ports:
+      - "127.0.0.1:8081:8080"
+    depends_on: &api-depends
+      db-init:
+        condition: service_completed_successfully
+
+  # Microservicio con controladores -> http://localhost:8082/swagger
+  song-controller:
+    build: ./MicroserviceSongControllerV5
+    environment: *api-env
+    ports:
+      - "127.0.0.1:8082:8080"
+    depends_on: *api-depends
+
+volumes:
+  song-data:
